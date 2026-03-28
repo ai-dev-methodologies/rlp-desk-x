@@ -1,0 +1,7 @@
+.codex/rlp-desk/
+node_modules/
+tmp/
+.omx/logs/
+.omx/state/
+.omx/metrics.json
+.omx/tmux-hook.json

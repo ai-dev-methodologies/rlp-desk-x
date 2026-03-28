@@ -1,0 +1,127 @@
+{
+  "product": {
+    "name": "rlp-desk-codex",
+    "version": 1
+  },
+  "install": {
+    "mainPrompt": "~/.codex/prompts/rlp-desk.md",
+    "legacyPromptTraces": [
+      "~/.codex/prompts/ralph-desk.md",
+      "~/.codex/prompts/ralph-desk-run.md",
+      "~/.codex/prompts/ralph-desk-brainstorm.md"
+    ],
+    "supportRoot": "~/.codex/rlp-desk",
+    "scriptsRoot": "~/.codex/rlp-desk/scripts",
+    "libRoot": "~/.codex/rlp-desk/lib",
+    "contractCopy": "~/.codex/rlp-desk/contracts/runtime-contract.json"
+  },
+  "runtime": {
+    "rootDirName": ".codex/rlp-desk",
+    "directories": [
+      "plans",
+      "prompts",
+      "context",
+      "memos",
+      "logs",
+      "reports"
+    ]
+  },
+  "commands": {
+    "mainPrompt": "/prompts:rlp-desk",
+    "subcommands": [
+      "brainstorm",
+      "init",
+      "run",
+      "status",
+      "logs",
+      "clean"
+    ]
+  },
+  "modelPolicy": {
+    "worker": {
+      "engine": "codex",
+      "defaultModel": "gpt-5.3-codex-spark",
+      "defaultReasoning": "medium",
+      "cheapReasoning": "low",
+      "lockWorkerModelDefault": false,
+      "autoUpgradeLadder": [
+        "gpt-5.3-codex-spark:low",
+        "gpt-5.3-codex-spark:medium",
+        "gpt-5.3-codex-spark:high",
+        "gpt-5.4:high"
+      ]
+    },
+    "verification": {
+      "verifyConsensusDefault": true,
+      "primaryVerifierEngine": "codex",
+      "primaryVerifierModel": "gpt-5.4",
+      "primaryVerifierReasoning": "high",
+      "secondaryVerifierEngine": "codex",
+      "secondaryVerifierModel": "gpt-5.3-codex-spark",
+      "secondaryVerifierReasoning": "high"
+    }
+  },
+  "artifacts": {
+    "core": [
+      "plans/prd-{slug}.md",
+      "plans/test-spec-{slug}.md",
+      "prompts/{slug}.worker.prompt.md",
+      "prompts/{slug}.verifier.prompt.md",
+      "context/{slug}-latest.md",
+      "memos/{slug}-memory.md",
+      "memos/{slug}-iter-signal.json",
+      "memos/{slug}-done-claim.json",
+      "memos/{slug}-verify-verdict.json",
+      "memos/{slug}-complete.md",
+      "memos/{slug}-blocked.md",
+      "logs/{slug}/baseline.log",
+      "logs/{slug}/debug.log",
+      "logs/{slug}/status.json",
+      "logs/{slug}/session-config.json",
+      "logs/{slug}/worker-launch.json",
+      "logs/{slug}/verifier-launch.json",
+      "logs/{slug}/circuit-breaker.json",
+      "logs/{slug}/iter-{iter}.worker-prompt.md",
+      "logs/{slug}/iter-{iter}.verifier-prompt.md",
+      "reports/{slug}/campaign-report.md",
+      "reports/{slug}/self-verification-report-{version}.md",
+      "reports/{slug}/evidence-manifest.json",
+      "reports/{slug}/parity-checklist.md"
+    ],
+    "cleanup": [
+      "logs/{slug}/cleanup-inventory.json",
+      "logs/{slug}/cleanup-diff.json"
+    ],
+    "tmux": [
+      "logs/{slug}/worker-heartbeat.json",
+      "logs/{slug}/verifier-heartbeat.json",
+      "logs/{slug}/triggers/worker-{iter}.sh",
+      "logs/{slug}/triggers/verifier-{iter}.sh"
+    ]
+  },
+  "sessionConfig": {
+    "direct": [
+      "slug",
+      "mode",
+      "working_dir",
+      "baseline_commit",
+      "worker_agent_type",
+      "verifier_agent_type",
+      "worker_engine",
+      "worker_codex_model",
+      "worker_codex_reasoning",
+      "lock_worker_model",
+      "verify_mode",
+      "verify_consensus",
+      "primary_verifier_engine",
+      "primary_verifier_model",
+      "secondary_verifier_engine",
+      "secondary_verifier_model",
+      "secondary_verifier_reasoning",
+      "with_self_verification",
+      "max_iter",
+      "current_iteration",
+      "session_state"
+    ]
+  }
+}

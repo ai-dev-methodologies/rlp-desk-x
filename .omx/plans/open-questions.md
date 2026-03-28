@@ -1,0 +1,3 @@
+- [resolved] Canonical Codex-facing command/install surface is defined in `codex-only-rlp-desk-rebuild-plan.md`.
+- [resolved] `.omx/tmux-hook.json` is treated as shared state, classified as `review`, and preserved by default.
+- [resolved] Ownership boundary is enforced through `delete|keep|review` manifest classification in `codex-only-rlp-desk-rebuild-plan.md`.
